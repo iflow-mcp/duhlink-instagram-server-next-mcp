@@ -1,4 +1,5 @@
-import { Server, StdioServerTransport, ErrorCode, McpError, McpRequest } from '../../core/mcp/server';
+import { Server, ErrorCode, McpError, McpRequest } from '../../core/mcp/server';
+import { StdioServerTransport } from '../../core/mcp/stdio';
 import { z } from 'zod';
 import { InstagramService } from './instagram.service';
 import { ConfigManager } from '../../core/utils/config';

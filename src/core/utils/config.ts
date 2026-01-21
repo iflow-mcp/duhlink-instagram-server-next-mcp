@@ -81,16 +81,11 @@ export class ConfigManager {
    * Validate required environment variables
    */
   private validateEnvironment(): IEnvironmentVariables {
-    const requiredVars = ['CHROME_USER_DATA_DIR'];
     const env: IEnvironmentVariables = { ...process.env } as IEnvironmentVariables;
 
-    for (const varName of requiredVars) {
-      if (!env[varName]) {
-        throw new McpError(
-          ErrorCode.InvalidRequest,
-          `Missing required environment variable: ${varName}`
-        );
-      }
+    // Provide default value for CHROME_USER_DATA_DIR if not set
+    if (!env.CHROME_USER_DATA_DIR) {
+      env.CHROME_USER_DATA_DIR = '/tmp/chrome_user_data';
     }
 
     return env;

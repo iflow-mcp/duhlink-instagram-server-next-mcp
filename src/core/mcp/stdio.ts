@@ -96,8 +96,8 @@ export class StdioServerTransport implements ITransport {
         id: 'connection',
         result: {
           status: 'connected',
-          server: this.server.getConfig().name,
-          version: this.server.getConfig().version
+          server: this.server.config.name,
+          version: this.server.config.version
         }
       };
       process.stdout.write(JSON.stringify(connectionMessage, null, 2) + '\n');
@@ -127,7 +127,7 @@ export class StdioServerTransport implements ITransport {
           id: 'connection',
           result: {
             status: 'disconnected',
-            server: this.server.getConfig().name
+            server: this.server.config.name
           }
         };
         process.stdout.write(JSON.stringify(disconnectMessage, null, 2) + '\n');
